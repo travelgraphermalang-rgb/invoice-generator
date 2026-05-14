@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Generator – CV Java Brave Indonesia</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Mobile invoice generator for CV Java Brave Indonesia</h2>
+
+<div class="app">
+  <div class="top-bar">
+    <div class="top-bar-title"><i class="ti ti-file-invoice" aria-hidden="true" style="font-size:16px;margin-right:6px"></i>Invoice Generator</div>
+    <div class="top-bar-sub">CV Java Brave Indonesia</div>
+  </div>
+
+  <div class="stepper" id="stepper"></div>
+
+  <!-- Page 1: Company & Invoice Details -->
+  <div id="page-1">
+    <div class="section-card">
+      <div class="section-head"><div class="section-icon"><i class="ti ti-building" aria-hidden="true"></i></div><div class="section-title">Company Details</div></div>
+      <div class="field"><label>Company Name</label><input id="f-company" value="CV JAVA BRAVE INDONESIA"></div>
+      <div class="field"><label>Address</label><input id="f-addr" value="Malang"></div>
+      <div class="row2">
+        <div class="field"><label>Phone</label><input id="f-phone" value="085233215050"></div>
+        <div class="field"><label>Email</label><input id="f-email" value=""></div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-head"><div class="section-icon"><i class="ti ti-receipt" aria-hidden="true"></i></div><div class="section-title">Invoice Details</div></div>
+      <div class="field"><label>Invoice No.</label><input id="f-invno" value="1705/D3/V/2026"></div>
+      <div class="row2">
+        <div class="field"><label>Date</label><input id="f-date" type="date"></div>
+        <div class="field"><label>Due Date</label><input id="f-due" type="date"></div>
+      </div>
+    </div>
+    <div class="nav-btns"><button class="btn-next" style="flex:1" onclick="goTo(2)">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
+  </div>
+
+  <!-- Page 2: Customer & Client Details -->
+  <div id="page-2" style="display:none">
+    <div class="section-card">
+      <div class="section-head"><div class="section-icon"><i class="ti ti-user" aria-hidden="true"></i></div><div class="section-title">Bill To</div></div>
+      <div class="field"><label>Customer Name</label><input id="f-cname" value="East Journey"></div>
+      <div class="field"><label>Address</label><input id="f-caddr" value="Surabaya"></div>
+      <div class="field"><label>City / Province</label><input id="f-ccity" value="Surabaya"></div>
+      <div class="row2">
+        <div class="field"><label>Phone</label><input id="f-cphone" value=""></div>
+        <div class="field"><label>Email</label><input id="f-cemail" value=""></div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-head"><div class="section-icon"><i class="ti ti-id-badge" aria-hidden="true"></i></div><div class="section-title">Client Details</div></div>
+      <div class="row2">
+        <div class="field"><label>Client Name</label><input id="f-client" value="Fian"></div>
+        <div class="field"><label>Pick Up</label><input id="f-pickup" value="Fian"></div>
+      </div>
+      <div class="field"><label>Service / Destination</label><input id="f-service" value="Transport to Tumpak sewu waterfall"></div>
+      <div class="field"><label>Tour Guide</label><input id="f-guide" value="Fian"></div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-prev" onclick="goTo(1)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+      <button class="btn-next" onclick="goTo(3)">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- Page 3: Items & Payment -->
+  <div id="page-3" style="display:none">
+    <div class="section-card">
+      <div class="section-head"><div class="section-icon"><i class="ti ti-list" aria-hidden="true"></i></div><div class="section-title">Items & Services</div></div>
+      <div id="items-container"></div>
+      <button class="btn-add-item" onclick="addItem()"><i class="ti ti-plus" aria-hidden="true" style="font-size:16px"></i> Add Item</button>
+    </div>
+    <div class="section-card">
+      <div class="section-head"><div class="section-icon"><i class="ti ti-cash" aria-hidden="true"></i></div><div class="section-title">Payment & Notes</div></div>
+      <div class="field"><label>Down Payment (%)</label><input id="f-dp" type="number" value="0" min="0" max="100" step="1" oninput="recalc()"></div>
+      <div class="field"><label>Notes</label><textarea id="f-note">Thank you for trusting us!</textarea></div>
+      <div class="summary-box" id="summary-box"></div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-prev" onclick="goTo(2)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+      <button class="btn-next" onclick="goTo(4)"><i class="ti ti-eye" aria-hidden="true"></i> Preview</button>
+    </div>
+  </div>
+
+  <!-- Page 4: Preview & Export -->
+  <div id="page-4" style="display:none">
+    <div id="preview-area"></div>
+    <div class="nav-btns" style="margin-bottom:.75rem">
+      <button class="btn-prev" onclick="goTo(3)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Edit</button>
+    </div>
+    <button class="btn-export" onclick="exportPDF()"><i class="ti ti-download" aria-hidden="true" style="font-size:18px"></i> Export PDF</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
