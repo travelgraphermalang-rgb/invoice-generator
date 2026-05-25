@@ -150,7 +150,7 @@ function renderPreview() {
       </div>
       <div>
         <div class="pi-section-title">Client Details</div>
-        <div class="pi-sub" style="line-height:1.9"><span style="color:#aaa">Name</span> ${v('f-client')}<br><span style="color:#aaa">Pick Up</span> ${v('f-pickup')}<br><span style="color:#aaa">Guide</span> ${v('f-guide')}</div>
+        <div class="pi-sub" style="line-height:1.9"><span style="color:#aaa">Name</span> ${v('f-client')}<br>${v('f-nationality') ? `<span style="color:#aaa">Nationality</span> ${v('f-nationality')}<br>` : ''}${v('f-clientphone') ? `<span style="color:#aaa">Phone</span> ${v('f-clientphone')}<br>` : ''}<span style="color:#aaa">Pick Up</span> ${v('f-pickup')}<br>${v('f-dropoff') ? `<span style="color:#aaa">Drop Off</span> ${v('f-dropoff')}<br>` : ''}<span style="color:#aaa">Date</span> ${fmtD(v('f-tourdate'))}${v('f-tourtime') ? ' &nbsp;<span style="color:#aaa">Time</span> ' + v('f-tourtime') : ''}<br><span style="color:#aaa">Guide</span> ${v('f-guide')}</div>
       </div>
     </div>
     <div class="pi-service-box">
@@ -230,7 +230,7 @@ function exportPDF() {
   if (v('f-caddr') || v('f-ccity')) billLines.push([v('f-caddr'), v('f-ccity')].filter(Boolean).join(', '));
   if (v('f-cphone')) billLines.push('Tel: ' + v('f-cphone'));
   if (v('f-cemail')) billLines.push(v('f-cemail'));
-  const boxH = Math.max(28, 16 + billLines.length * 4 + 2);
+  const boxH = Math.max(50, 16 + billLines.length * 4 + 2);
   rect(ML, y, CW, boxH, [247, 247, 247], null);
 
   doc.setFontSize(7); doc.setFont('helvetica', 'bold'); doc.setTextColor(150, 150, 150);
@@ -246,7 +246,8 @@ function exportPDF() {
   const cdX = ML + CW / 2 + 3;
   doc.setFontSize(7); doc.setFont('helvetica', 'bold'); doc.setTextColor(150, 150, 150);
   doc.text('CLIENT DETAILS', cdX, y + 5);
-  const cdRows = [['Name', v('f-client')], ['Pick Up', v('f-pickup')], ['Guide', v('f-guide')]];
+  const tourDateTime = [v('f-tourdate') ? fmtD(v('f-tourdate')) : '', v('f-tourtime')].filter(Boolean).join('  ');
+  const cdRows = [['Name', v('f-client')], ['Nationality', v('f-nationality')], ['Phone', v('f-clientphone')], ['Pick Up', v('f-pickup')], ['Drop Off', v('f-dropoff')], ['Tour Date', tourDateTime || '-'], ['Guide', v('f-guide')]];
   let cdy = y + 11;
   cdRows.forEach(([lbl, val]) => {
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
